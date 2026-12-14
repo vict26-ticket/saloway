@@ -49,6 +49,10 @@ button{cursor:pointer}
 .sbf{margin-top:auto;padding-top:16px;display:flex;flex-direction:column;gap:10px}
 .stc{background:var(--sb2);border-radius:12px;padding:12px;font-size:13px;position:relative;overflow:hidden}
 .stc b{display:block;font-weight:500}.stc span{color:var(--sbmut);font-size:13px}
+.dsb{display:flex;gap:10px;align-items:center;width:100%;border:0;border-radius:12px;background:var(--sb2);color:#fff;padding:10px 12px;text-align:start;min-height:48px}
+.dsb:hover{background:rgba(255,255,255,.24)}.dsb:disabled{opacity:.6}
+.dsb span{flex:1;display:flex;flex-direction:column}.dsb b{font-weight:500;font-size:14px}.dsb small{font-size:12.5px;color:var(--sbmut)}
+.dsb em{font-style:normal;font-size:12px;background:#fff;color:#0a5fd6;border-radius:6px;padding:1px 7px;font-weight:600}
 .paws{display:flex;flex-wrap:wrap;gap:3px;margin-top:8px}.paws .icf{width:14px;height:14px;opacity:.28}.paws .icf.on{opacity:1}
 .stc i{position:absolute;left:12px;bottom:8px;height:3px;border-radius:2px;background:#fff;max-width:calc(100% - 24px)}
 .main{background:var(--bg);margin:8px 8px 8px 0;border-radius:20px;display:flex;flex-direction:column;min-height:calc(100vh - 16px)}
@@ -74,7 +78,7 @@ button{cursor:pointer}
 
 /* баннер, тулбар, фильтры */
 .syn{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 24px 0;padding:10px 14px;border-radius:12px;background:var(--tealbg);font-size:14px}
-.syn .ic{color:var(--teal)}.syn .grow{flex:1 1 240px}
+.syn>.ic{color:var(--teal)}.syn .grow{flex:1 1 240px}
 .tb{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 24px}
 .tbl,.tbr{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .fchip{display:inline-flex;align-items:center;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 4px 4px 12px;font-size:13px}
@@ -353,6 +357,7 @@ const PC=['#ff6d00','#0ea5c6','#6d5dfc','#12a05a','#e0306f','#e89400'];
 const DEF_STAGES0=[{"id": "decide", "phase": "Решение и планирование", "name": "Решение лететь с питомцем", "desc": "Почему питомец летит с владельцем, альтернативы (передержка, наземная перевозка), первые страхи"}, {"id": "plan", "phase": "Решение и планирование", "name": "Правила и выбор перевозчика", "desc": "Где ищут правила перевозки, какие авиакомпании возят животных по маршруту, ограничения по породе, весу, стране"}, {"id": "search", "phase": "Поиск и покупка", "name": "Поиск и выбор рейса", "desc": "Где ищут билеты, по каким критериям выбирают рейс: пересадки, длительность, квота мест для животных, цена с опциями"}, {"id": "book", "phase": "Поиск и покупка", "name": "Покупка и оформление питомца", "desc": "Где покупают, как добавляют питомца, оплата перевозки, подтверждение места"}, {"id": "docs", "phase": "Подготовка", "name": "Ветеринарные документы", "desc": "Чип, прививки, анализ на титры, справки и их сроки, требования страны въезда"}, {"id": "prep", "phase": "Подготовка", "name": "Переноска и подготовка питомца", "desc": "Выбор и доработка переноски, кормление перед полётом"}, {"id": "airport", "phase": "В пути", "name": "Аэропорт: регистрация и сдача", "desc": "Ветконтроль на вылете, стойка регистрации, взвешивание, зона негабарита, посадка"}, {"id": "flight", "phase": "В пути", "name": "Полёт и пересадка", "desc": "Борт, экипаж, состояние питомца, пересадки и выгул"}, {"id": "arrival", "phase": "После прилёта", "name": "Прилёт", "desc": "Получение питомца, ветеринарный и пограничный контроль по прилёте"}, {"id": "after", "phase": "После прилёта", "name": "После поездки", "desc": "Впечатления, готовность лететь снова, советы новичкам"}];
 const PH0={"decide": "Решение и планирование", "plan": "Решение и планирование", "search": "Поиск и покупка", "book": "Поиск и покупка", "docs": "Подготовка", "prep": "Подготовка", "airport": "В пути", "flight": "В пути", "arrival": "После прилёта", "after": "После прилёта"};
 const DEF_STAGES=DEF_STAGES0.map(s=>Object.assign({phase:PH0[s.id]||''},s));
+const DRIVE_DEFAULT={url:'',id:''};
 const DEF_TAX={"species": [{"id": "cat", "name": "Кошки", "hint": "домашние кошки любых пород"}, {"id": "dog", "name": "Собаки", "hint": "собаки любых пород и метисы"}, {"id": "other", "name": "Другие", "hint": "кролики, хорьки, грызуны, птицы, рептилии и другие животные"}], "dims": [{"id": "breed", "name": "Группа породы", "for": ["dog", "cat"], "opts": [{"id": "brachy", "name": "Брахицефалы", "hint": "короткомордые: мопсы, французские и английские бульдоги, пекинесы, ши-тцу, боксёры, бостон-терьеры; у кошек — персидские, экзотические, гималайские", "for": []}, {"id": "danger", "name": "Потенциально опасные породы", "hint": "питбультерьеры, стаффордширские терьеры, ротвейлеры и другие породы из перечней авиакомпаний и стран", "for": ["dog"]}, {"id": "std", "name": "Без особенностей", "hint": "остальные породы и метисы", "for": []}]}, {"id": "size", "name": "Весовая категория", "for": [], "byKg": true, "opts": [{"id": "s", "name": "До 8 кг", "hint": "обычно может лететь в салоне", "max": 8, "for": []}, {"id": "m", "name": "8–32 кг", "hint": "", "max": 32, "for": []}, {"id": "l", "name": "Больше 32 кг", "hint": "", "max": null, "for": []}]}, {"id": "carry", "name": "Как летит", "for": [], "opts": [{"id": "cabin", "name": "В салоне под сиденьем", "hint": "", "for": []}, {"id": "seat", "name": "На соседнем кресле", "hint": "", "for": []}, {"id": "hold", "name": "В багажном отсеке", "hint": "", "for": []}, {"id": "cargo", "name": "Карго", "hint": "отдельной отправкой, без пассажира", "for": []}]}, {"id": "route", "name": "Маршрут", "for": [], "opts": [{"id": "dom", "name": "Внутренний", "hint": "в пределах одной страны", "for": []}, {"id": "intl", "name": "Международный", "hint": "", "for": []}]}, {"id": "conn", "name": "Пересадки", "for": [], "opts": [{"id": "direct", "name": "Прямой рейс", "hint": "", "for": []}, {"id": "transfer", "name": "С пересадкой", "hint": "", "for": []}]}]};
 
 /* ---------- состояние ---------- */
@@ -363,7 +368,7 @@ let demo=false;
 const ui={sel:{k:'all'},pf:{},ov:'personas',q:'',ivq:'',ivsp:'',min:1,hide:{},exp:new Set(),iv:null,busy:false,qmsg:''};
 try{Object.assign(ui,JSON.parse(localStorage.getItem('cjmui')||'{}'));ui.exp=new Set();ui.busy=false}catch(e){}
 function saveUI(){try{localStorage.setItem('cjmui',JSON.stringify({sel:ui.sel,pf:ui.pf,ov:ui.ov,all:ui.all,min:ui.min,hide:ui.hide,iv:ui.iv}))}catch(e){}}
-function fresh(){return{scenario:'Авиаперелёт с питомцем',product:'Онлайн-сервис поиска и покупки авиабилетов',stages:structuredClone(DEF_STAGES),tax:structuredClone(DEF_TAX),personas:[],opps:[],themeMap:{},syncAt:0,v:1}}
+function fresh(){return{drive:{url:DRIVE_DEFAULT.url,id:DRIVE_DEFAULT.id,last:0},scenario:'Авиаперелёт с питомцем',product:'Онлайн-сервис поиска и покупки авиабилетов',stages:structuredClone(DEF_STAGES),tax:structuredClone(DEF_TAX),personas:[],opps:[],themeMap:{},syncAt:0,v:1}}
 
 /* ---------- утилиты ---------- */
 const $=s=>document.querySelector(s);
@@ -456,7 +461,7 @@ function errMsg(e){
 
 /* ---------- агрегирование ---------- */
 const canon=f=>S.themeMap[f.st+'|'+f.ly+'|'+f.th]||f.th;
-const done=()=>[...IV.values()].filter(v=>v.status==='done');
+const done=()=>[...IV.values()].filter(v=>v.status==='done'&&!v.removed);
 const rname=iv=>iv.alias||'Респондент';
 const nextAlias=()=>'Респондент '+(Math.max(0,...[...IV.values()].map(v=>parseInt(String(v.alias||'').replace(/\D/g,''))||0))+1);
 function selIVs(){
@@ -571,6 +576,7 @@ function migrate(){
   S.personas.forEach(p=>{p.why=fix(p.why);p.tagline=fix(p.tagline)});
   S.anonV=1;saveS();
  }
+ for(const v of IV.values())if(!v.driveId&&D0){const s=D0.interviews.find(x=>x.id===v.id&&x.driveId);if(s){v.driveId=s.driveId;v.driveMod=s.driveMod;v.source='drive';v.ref=s.ref;saveIV(v)}}
  let ch=false;for(const s of S.stages)if(s.phase==null){s.phase=PH0[s.id]||'';ch=true}if(ch)saveS();
  let D=null;try{D=JSON.parse(document.getElementById('seed').textContent)}catch(e){}
  for(const v of IV.values())if(!Array.isArray(v.pets)){const s=D&&v.source==='gsheet'&&D.interviews.find(x=>x.id===v.id);v.pets=s?cleanPets(s.pets):[];saveIV(v)}
@@ -651,6 +657,8 @@ const PATHS={
  spark:'<path d="M12 4v3M12 17v3M4 12h3M17 12h3M7 7l2 2M15 15l2 2M7 17l2-2M15 9l2-2"/>',
  x:'<path d="M6 6l12 12M18 6 6 18"/>',
  expand:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+ sync:'<path d="M20 11a8 8 0 0 0-14.6-4.5M4 13a8 8 0 0 0 14.6 4.5"/><path d="M4 3.5V7h3.5M20 20.5V17h-3.5"/>',
+ folder:'<path d="M3 7.5A2 2 0 0 1 5 5.5h4l2 2h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
  collapse:'<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>',
  dog:'<path d="M7 9.5C7 6.5 9.2 4.5 12 4.5s5 2 5 5V13c0 3-2.2 5.5-5 5.5S7 16 7 13z"/><path d="M7.3 7.8 4.6 6.2c-.8-.4-1.6.3-1.4 1.1l1.2 4.7M16.7 7.8l2.7-1.6c.8-.4 1.6.3 1.4 1.1l-1.2 4.7"/><path d="M10.7 14.2h2.6L12 15.5z"/><circle cx="10" cy="10.8" r=".5"/><circle cx="14" cy="10.8" r=".5"/>',
  cat:'<path d="M5 9 4.6 3.8 9 6.6a8 8 0 0 1 6 0l4.4-2.8L19 9c.7 1.1 1 2.3 1 3.6 0 4.1-3.6 6.9-8 6.9s-8-2.8-8-6.9c0-1.3.3-2.5 1-3.6z"/><circle cx="9.3" cy="12" r=".5"/><circle cx="14.7" cy="12" r=".5"/><path d="M11 14.4h2l-1 1zM12 15.4v1"/>',
@@ -704,7 +712,7 @@ function sbHTML(v){
   ${S.personas.map((p,i)=>`<button data-act="sbseg" data-k="persona" data-id="${esc(p.id)}" ${segOn('persona',p.id)}>${dot(PC[i%PC.length])}<span>${esc(p.name)}</span><em>${p.iids.length}</em></button>`).join('')}
   ${S.tax.species.map(s=>{const c=cntPf({species:s.id});return c?`<button data-act="sbseg" data-k="species" data-id="${esc(s.id)}" ${segOn('species',s.id)}>${spIc(s.id)}<span>${esc(s.name)}</span><em>${c}</em></button>`:''}).join('')}
  </div>
- <div class="sbf"><nav class="nv"><a href="#setup" ${v==='setup'?'aria-current="page"':''}>${ic('setup')}<span>Этапы и таксономия</span></a></nav>
+ <div class="sbf">${driveBlock()}<nav class="nv"><a href="#setup" ${v==='setup'?'aria-current="page"':''}>${ic('setup')}<span>Этапы и таксономия</span></a></nav>
  <div class="stc"><b>${{db:'Личное хранилище',ls:'Только этот браузер',mem:'Без сохранения'}[st.mode]||'Подключаю хранилище…'}</b><span>${plural(d.length,'интервью','интервью','интервью')} · ${plural(d.reduce((a,x)=>a+(x.frags||[]).length,0),'фрагмент','фрагмента','фрагментов')}</span><span class="paws" title="Каждая лапка — размеченное интервью">${Array.from({length:Math.max(8,Math.min(d.length,16))},(_,k)=>paw(k<d.length?'on':'')).join('')}</span></div></div>`;
 }
 function topBar(v){
@@ -725,6 +733,10 @@ function pageHead(v){
  return`<div class="ph"><div><h1>${esc(VN[v])}</h1><p>${esc(VD[v]||'')}</p></div></div>`;
 }
 function top(){
+ const db=driveBanner();if(db)return db+topSyn();
+ return topSyn();
+}
+function topSyn(){
  const d=done(),stale=d.filter(v=>(v.doneAt||0)>(S.syncAt||0)).length,q=[...IV.values()].filter(v=>v.status==='new'||v.status==='queued'||v.status==='running').length;
  if(!(window.claude&&claude.use))return'';
  if(!(ui.busy||q||stale||(d.length&&!S.syncAt)))return'';
@@ -974,22 +986,22 @@ function openOpp(id){
 }
 
 /* --- интервью --- */
-const SRC={file:'Файл',text:'Текст',table:'Таблица',gsheet:'Google Таблица',transcript:'Транскрипт',fireflies:'Fireflies',notion:'Notion',confluence:'Confluence',zoom:'Zoom',demo:'Демо'};
+const SRC={file:'Файл',text:'Текст',table:'Таблица',gsheet:'Google Таблица',drive:'Google Drive',transcript:'Транскрипт',fireflies:'Fireflies',notion:'Notion',confluence:'Confluence',zoom:'Zoom',demo:'Демо'};
 const STS={new:'Ждёт разметки',queued:'В очереди',running:'Размечается',done:'Размечено',error:'Ошибка'};
 function vIv(){
  const all=[...IV.values()].sort((a,b)=>(b.addedAt||0)-(a.addedAt||0)),qq=ui.ivq.trim().toLowerCase();
  const list=all.filter(v=>(!ui.ivsp||(v.pets||[]).some(p=>p.species===ui.ivsp))&&(!qq||(rname(v)+' '+(v.pets||[]).map(p=>petLabel(p)).join(' ')).toLowerCase().includes(qq)));
  if(!ui.iv||!IV.get(ui.iv))ui.iv=list[0]&&list[0].id;
  const cur=IV.get(ui.iv);
- let h=`<div class="two"><div><div class="row" style="margin-bottom:10px"><button class="btn pri" data-act="add">Добавить интервью</button>${list.some(v=>v.status==='new'||v.status==='error')&&!ui.busy?'<button class="btn" data-act="runq">Разметить все</button>':''}</div>${all.length>3?`<div class="row" style="margin-bottom:8px"><input type="search" id="ivq" placeholder="Поиск по имени и питомцу" value="${esc(ui.ivq)}" style="flex:1"><select id="ivsp" aria-label="Вид питомца"><option value="">Все виды</option>${S.tax.species.map(s=>`<option value="${esc(s.id)}" ${ui.ivsp===s.id?'selected':''}>${esc(s.name)}</option>`).join('')}</select></div><p class="note" style="margin:0 0 6px">Показано ${list.length} из ${all.length}</p>`:''}<div class="ivl">`;
- h+=list.map(v=>`<button class="ivi" data-act="iv" data-id="${esc(v.id)}" ${v.id===ui.iv?'aria-current="true"':''}><b>${esc(rname(v))}</b><span class="badge ${v.status}">${STS[v.status]||v.status}</span> <span class="mut sm">${esc(SRC[v.source]||v.source)}${v.frags&&v.frags.length?' · '+plural(v.frags.length,'фрагмент','фрагмента','фрагментов'):''}</span>${(v.pets||[]).length?`<span class="sm" style="display:block;margin-top:2px">${esc((v.pets||[]).map(p=>petLabel(p,true)).join('; '))}</span>`:''}</button>`).join('')||'<p class="mut">Интервью пока нет.</p>';
+ let h=`<div class="two"><div><div class="row" style="margin-bottom:10px"><button class="btn pri" data-act="add">Добавить интервью</button>${window.claude&&claude.use&&S.drive&&S.drive.id?`<button class="btn" data-act="dsync" ${ui.busy?'disabled':''}>${ic('sync')}Google Drive${planN(ui.dplan)?' · '+planN(ui.dplan):''}</button>`:''}${list.some(v=>v.status==='new'||v.status==='error')&&!ui.busy?'<button class="btn" data-act="runq">Разметить все</button>':''}</div>${all.length>3?`<div class="row" style="margin-bottom:8px"><input type="search" id="ivq" placeholder="Поиск по имени и питомцу" value="${esc(ui.ivq)}" style="flex:1"><select id="ivsp" aria-label="Вид питомца"><option value="">Все виды</option>${S.tax.species.map(s=>`<option value="${esc(s.id)}" ${ui.ivsp===s.id?'selected':''}>${esc(s.name)}</option>`).join('')}</select></div><p class="note" style="margin:0 0 6px">Показано ${list.length} из ${all.length}</p>`:''}<div class="ivl">`;
+ h+=list.map(v=>`<button class="ivi" data-act="iv" data-id="${esc(v.id)}" ${v.id===ui.iv?'aria-current="true"':''}><b>${esc(rname(v))}</b>${v.removed?'<span class="badge error">Удалён из папки</span>':`<span class="badge ${v.status}">${STS[v.status]||v.status}</span>`} <span class="mut sm">${esc(SRC[v.source]||v.source)}${v.frags&&v.frags.length?' · '+plural(v.frags.length,'фрагмент','фрагмента','фрагментов'):''}</span>${(v.pets||[]).length?`<span class="sm" style="display:block;margin-top:2px">${esc((v.pets||[]).map(p=>petLabel(p,true)).join('; '))}</span>`:''}</button>`).join('')||'<p class="mut">Интервью пока нет.</p>';
  h+='</div></div><div>';
  if(cur){
   const p=cur.profile||{},pers=S.personas.find(x=>x.iids.includes(cur.id));
   const lab={experience:{first:'Летит впервые',few:'Летал пару раз',frequent:'Летает часто'},route:{domestic:'Внутренние рейсы',international:'Международные рейсы',both:'Внутренние и международные'}};
   const chips=['experience','route'].map(k=>p[k]?`<span class="pl">${esc(lab[k][p[k]]||p[k])}</span>`:'').join('');
   h+=`<div class="row"><input id="ivname" value="${esc(rname(cur))}" style="font-size:20px;font-weight:600;flex:1" aria-label="Обозначение респондента"><span class="badge ${cur.status}">${STS[cur.status]}</span></div>
-  <div class="mut sm" style="margin-top:6px">${esc(SRC[cur.source]||cur.source)}${cur.title&&cur.title!==rname(cur)?' · '+esc(cur.title):''}${cur.err?' · '+esc(cur.err):''}</div>
+  <div class="mut sm" style="margin-top:6px">${esc(SRC[cur.source]||cur.source)}${cur.driveMod?' · файл изменён '+esc(fmtT(cur.driveMod)):''}${cur.ref&&String(cur.ref).startsWith('https://')?` · <a href="${esc(cur.ref)}" target="_blank" rel="noopener">открыть файл</a>`:''}${cur.err?' · '+esc(cur.err):''}</div>${cur.removed?`<div class="syn" style="margin:10px 0 0">${ic('folder')}<span class="grow">${cur.manualHide?'Интервью скрыто с карты.':'Файл удалён из папки Google Drive, поэтому интервью скрыто с карты.'}</span><button class="btn" data-act="keepiv" data-id="${esc(cur.id)}">Вернуть на карту</button></div>`:''}
   <div class="prof">${chips}</div>${p.summary?`<p style="margin:0 0 8px">${esc(p.summary)}</p>`:''}
   <div class="row" style="margin:10px 0"><label class="sm">Персона <select id="ivp"><option value="">— без персоны —</option>${S.personas.map(x=>`<option value="${esc(x.id)}" ${pers&&pers.id===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
   ${TX.get(cur.id)&&!ui.busy&&!demo?`<button class="btn" data-act="reex" data-id="${esc(cur.id)}">${cur.status==='done'?'Разметить заново':'Разметить'}</button>`:''}${cur.status==='done'?`<button class="btn" data-act="segiv" data-id="${esc(cur.id)}">Карта респондента</button>`:''}<button class="btn" data-act="deliv" data-id="${esc(cur.id)}">Удалить</button></div>`;
@@ -1080,6 +1092,7 @@ function vSet(){
  <h2 class="sec">Фазы и этапы пути</h2><p class="note" style="margin-top:-6px">Соседние этапы с одинаковой фазой объединяются на карте под общим заголовком. Описание этапа подсказывает Claude, что к нему относить. После изменения этапов разметьте интервью заново.</p>
  <div>${S.stages.map((s,i)=>`<div class="stg" data-sid="${esc(s.id)}"><b>${i+1}</b><input data-g="phase" value="${esc(s.phase||'')}" placeholder="Фаза" aria-label="Фаза"><input data-g="name" value="${esc(s.name)}" aria-label="Название этапа"><input data-g="desc" value="${esc(s.desc||'')}" aria-label="Описание этапа"><div class="row"><button class="ib" data-act="mv" data-d="-1" aria-label="Выше">↑</button><button class="ib" data-act="mv" data-d="1" aria-label="Ниже">↓</button><button class="ib" data-act="dels" aria-label="Удалить этап">×</button></div></div>`).join('')}</div>
  <div class="row" style="margin-top:10px"><button class="btn" data-act="adds">Добавить этап</button><button class="btn" data-act="defs">Вернуть этапы по умолчанию</button></div>
+ ${driveSettings()}
  <h2 class="sec" style="margin-top:28px">Таксономия питомцев</h2><p class="note" style="margin-top:-6px">Виды и измерения задают срезы карты и подсказывают Claude, как размечать питомцев. Для измерения «по весу» укажите верхнюю границу значения в кг, последнее значение оставьте без границы. После изменений нажмите «Переразметить всех» во вкладке «Питомцы».</p>
  <div class="txb"><h3>Виды</h3>${S.tax.species.map((s,i)=>`<div class="txr"><input data-tx="sp" data-i="${i}" data-tf="name" value="${esc(s.name)}" aria-label="Название вида"><input data-tx="sp" data-i="${i}" data-tf="hint" value="${esc(s.hint||'')}" placeholder="Какие животные сюда относятся" aria-label="Подсказка"><button class="ib" data-act="txdel" data-k="sp" data-i="${i}" aria-label="Удалить вид">×</button></div>`).join('')}<button class="more" data-act="txadd" data-k="sp">Добавить вид</button></div>
  ${S.tax.dims.map((d,i)=>`<div class="txb"><div class="row"><input data-tx="dim" data-i="${i}" data-tf="name" value="${esc(d.name)}" style="font-weight:600;flex:1" aria-label="Название измерения"><label class="sm"><input type="checkbox" data-tx="dim" data-i="${i}" data-tf="byKg" ${d.byKg?'checked':''}> по весу</label><button class="ib" data-act="txdel" data-k="dim" data-i="${i}" aria-label="Удалить измерение">×</button></div>
@@ -1090,10 +1103,10 @@ function vSet(){
 }
 
 /* ---------- добавление интервью ---------- */
-let mTab='file',found=[];
+let mTab=(window.claude&&window.claude.use)?'drive':'file',found=[];
 function openAdd(tab){
  mTab=tab||mTab;found=[];
- const T=[['file','Файлы'],['text','Вставить текст'],['fireflies','Fireflies'],['zoom','Zoom'],['notion','Notion'],['confluence','Confluence']];
+ const T=[['drive','Google Drive'],['file','Файлы'],['text','Вставить текст'],['fireflies','Fireflies'],['zoom','Zoom'],['notion','Notion'],['confluence','Confluence']];
  let b='';
  if(mTab==='file')b=`<div class="drop" id="drop"><p style="margin:0 0 10px">Перетащите файлы сюда</p><label class="btn pri" style="display:inline-flex;align-items:center">Выбрать файлы<input type="file" id="fin" multiple accept=".txt,.md,.docx,.csv,.tsv,.xlsx,.xls,.json,.vtt,.srt" hidden></label></div>
  <p class="note">Транскрипты и заметки: .txt, .md, .docx, .vtt, .srt — по одному интервью в файле. Готовая разметка: .csv или .xlsx с колонками «Респондент», «Этап», «Слой», «Тема» или «Текст»; по желанию «Цитата», «Эмоция» (−2…2 или 1…5), «Сила», «Персона». Таблица попадает на карту без Claude.</p>`;
@@ -1101,9 +1114,10 @@ function openAdd(tab){
  if(mTab==='fireflies')b=`<div class="row"><input id="fq" placeholder="Поиск: питомец, кошка, перевозка животных" style="flex:1" value="питомец"><button class="btn pri" data-act="ffs">Найти</button></div><div id="fres" class="res"></div>`;
  if(mTab==='zoom')b=`<label class="sm">ID встреч Zoom, по одному в строке<textarea id="zq" rows="4" style="width:100%" placeholder="85746312345"></textarea></label><button class="btn pri" data-act="zoomgo" style="margin-top:8px">Импортировать</button><p class="note">Берутся AI-сводка, заметки и расшифровка из ресурсов встречи, если они доступны вам как организатору или участнику.</p>`;
  if(mTab==='notion')b=`<div class="row"><input id="nq" placeholder="Ссылка на страницу или поиск" style="flex:1"><button class="btn pri" data-act="ns">Найти</button></div><div id="fres" class="res"></div>`;
+ if(mTab==='drive')b=`<p style="margin:0 0 10px">Материалы исследования лежат в папке Google Drive. Синхронизация загрузит новые и изменённые файлы и запустит разметку.</p><div class="row">${S.drive&&S.drive.id?`<button class="btn pri" data-act="dsync" ${ui.busy?'disabled':''}>${ic('sync')}Синхронизировать сейчас</button><a class="btn" href="${esc((S.drive.url||'').startsWith('https://')?S.drive.url:'#')}" target="_blank" rel="noopener">${ic('folder')}Открыть папку</a>`:''}<a class="btn" href="#setup" data-act="mclose">Настроить папку</a></div>${planN(ui.dplan)?`<p class="note">Сейчас в папке ${planN(ui.dplan)} изменений к загрузке.</p>`:''}${S.drive&&S.drive.last?`<p class="note">Последняя синхронизация: ${esc(fmtT(S.drive.last))}</p>`:''}`;
  if(mTab==='confluence')b=`<label class="sm">Ссылки на страницы Confluence, по одной в строке<textarea id="cq" rows="4" style="width:100%" placeholder="https://your-site.atlassian.net/wiki/spaces/…/pages/123456/…"></textarea></label><button class="btn pri" data-act="cfgo" style="margin-top:8px">Импортировать</button>`;
  const noAI=!(window.claude&&claude.use);
- $('#mdlp').innerHTML=`<button class="x" data-act="mclose" aria-label="Закрыть">×</button><h3 style="font-size:22px;margin:4px 0">Добавить интервью</h3>${noAI?'<p class="note" style="background:var(--tealbg);color:var(--ink);padding:10px 12px;border-radius:10px">Страница открыта вне Claude: автоматическая разметка и коннекторы недоступны. Загрузите готовую таблицу разметки (CSV или XLSX) — она сразу попадёт на карту. Чтобы Claude размечал транскрипты, откройте SaloWay как артефакт в Claude.</p>':''}<div class="tabs">${T.map(([k,n])=>`<button class="chip" data-act="mtab" data-k="${k}" aria-pressed="${k===mTab}">${n}</button>`).join('')}</div>${b}<div id="mst" class="note"></div>`;
+ $('#mdlp').innerHTML=`<button class="x" data-act="mclose" aria-label="Закрыть">×</button><h3 style="font-size:22px;margin:4px 0">Добавить интервью</h3>${noAI?'<p class="note" style="background:var(--tealbg);color:var(--ink);padding:10px 12px;border-radius:10px">Страница открыта вне Claude: автоматическая разметка, синхронизация с Google Drive и коннекторы недоступны. Загрузите готовую таблицу разметки (CSV или XLSX) — она сразу попадёт на карту. Чтобы работало всё, откройте SaloWay как артефакт в Claude.</p>':''}<div class="tabs">${T.map(([k,n])=>`<button class="chip" data-act="mtab" data-k="${k}" aria-pressed="${k===mTab}">${n}</button>`).join('')}</div>${b}<div id="mst" class="note"></div>`;
  $('#mdl').classList.add('on');
  const dz=$('#drop');
  if(dz){dz.ondragover=e=>{e.preventDefault();dz.classList.add('ov2')};dz.ondragleave=()=>dz.classList.remove('ov2');dz.ondrop=e=>{e.preventDefault();dz.classList.remove('ov2');files([...e.dataTransfer.files])};$('#fin').onchange=e=>files([...e.target.files])}
@@ -1140,7 +1154,7 @@ async function files(fs){
  mst('');
  if(n){$('#mdl').classList.remove('on');toast('Добавлено: '+n);render();runQ()}
 }
-function table(rows,name){
+function table(rows,name,extra){
  if(rows.length<2)throw new Error('пустая таблица');
  const H=rows[0].map(h=>h.toLowerCase().trim());
  const col=keys=>H.findIndex(h=>keys.some(k=>h.includes(k)));
@@ -1165,7 +1179,7 @@ function table(rows,name){
  const by=new Map(),pmap=new Map();
  rows.slice(1).forEach(r=>{
   const rn=get(r,C.r)||name,stv=get(r,C.st);if(!stv)return;
-  if(!by.has(rn)){const al=nextAlias();by.set(rn,{id:uid(),alias:al,title:al,source:'table',ref:name,status:'done',addedAt:Date.now(),doneAt:Date.now(),profile:{},frags:[]});IV.set(by.get(rn).id,by.get(rn))}
+  if(!by.has(rn)){const al=nextAlias();by.set(rn,Object.assign({id:uid(),alias:al,title:al,source:'table',ref:name,status:'done',addedAt:Date.now(),doneAt:Date.now(),profile:{},frags:[]},extra||{}));IV.set(by.get(rn).id,by.get(rn))}
   const iv=by.get(rn),tx=get(r,C.tx),q=get(r,C.q);
   const th=get(r,C.th)||(tx.length>70?tx.slice(0,68)+'…':tx)||q.slice(0,68);
   const ly=lyOf(get(r,C.ly));
@@ -1238,6 +1252,134 @@ async function lines(sel,fn,server){
 }
 const zoomOne=async id=>{const r=await mcpCall('Zoom for Claude','get_meeting_assets',{meetingId:id.replace(/\s/g,'')});const p=r.payload||{};addIV((p.topic||p.meeting_topic||(p.meeting_summary&&p.meeting_summary.title))||'Zoom '+id,'zoom',resText(r),id)};
 const cfOne=async u=>{let host;try{host=new URL(u).hostname}catch(e){throw{code:'x',message:'некорректная ссылка'}}const r=await mcpCall('Atlassian MCP','getConfluenceContent',{cloudId:host,contentUrl:u,detail:'full',content_format:'markdown'});const p=r.payload||{};addIV(p.title||u,'confluence',resText(r),u)};
+
+/* ---------- Google Drive: синхронизация с папкой ---------- */
+const GD='Google Drive';
+const folderIdOf=u=>{u=String(u||'').trim();const m=u.match(/folders\/([\w-]{10,})/)||u.match(/[?&]id=([\w-]{10,})/)||u.match(/^([\w-]{20,})$/);return m?m[1]:''};
+const fmtT=t=>t?new Date(t).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
+function kindOf(f){
+ const mt=f.mimeType||'',ext=String(f.fileExtension||(f.title||'').split('.').pop()||'').toLowerCase();
+ if(mt==='application/vnd.google-apps.folder')return null;
+ if(mt==='application/vnd.google-apps.spreadsheet'||/spreadsheetml|ms-excel|opendocument\.spreadsheet|text\/csv|tab-separated/.test(mt)||['csv','tsv','xlsx','xls','ods'].includes(ext))return'table';
+ if(/^text\//.test(mt)||mt==='application/vnd.google-apps.document'||/pdf|msword|wordprocessingml|opendocument\.text|rtf/.test(mt)||['md','txt','docx','doc','pdf','rtf','odt','vtt','srt'].includes(ext))return'text';
+ if(/^(video|audio)\//.test(mt))return'media';
+ return null;
+}
+const driveOn=()=>!!(window.claude&&claude.use&&S.drive&&S.drive.id);
+async function driveList(){
+ const out=[];let tok;
+ for(let i=0;i<10;i++){
+  const r=await mcpCall(GD,'search_files',Object.assign({query:`'${S.drive.id}' in ancestors and trashed = false`,excludeContentSnippets:true,pageSize:100},tok?{pageToken:tok}:{}));
+  let p=r.payload;if(!p||!p.files){try{p=JSON.parse(resText(r))}catch(e){p={}}}
+  out.push(...(p.files||[]));tok=p.nextPageToken;if(!tok)break;
+ }
+ return out.filter(f=>f&&f.id&&kindOf(f));
+}
+function drivePlan(files){
+ const by=new Map();for(const v of IV.values())if(v.driveId){if(!by.has(v.driveId))by.set(v.driveId,[]);by.get(v.driveId).push(v)}
+ const ids=new Set(files.map(f=>f.id));
+ return{
+  add:files.filter(f=>!by.has(f.id)),
+  chg:files.filter(f=>by.has(f.id)&&f.modifiedTime&&by.get(f.id).some(v=>!v.removed&&(!v.driveMod||f.modifiedTime>v.driveMod))),
+  back:files.filter(f=>by.has(f.id)&&by.get(f.id).some(v=>v.removed&&!v.manualHide)),
+  gone:[...by.entries()].filter(([id,vs])=>!ids.has(id)&&vs.some(v=>!v.removed&&!v.keep)).map(([id,vs])=>({id,vs})),
+  total:files.length
+ };
+}
+const planN=p=>p?p.add.length+p.chg.length+p.gone.length+p.back.length:0;
+function driveText(r){
+ let t=resText(r);
+ try{const j=JSON.parse(t);t=j.content??j.text??j.fileContent??j.body??t}catch(e){}
+ return typeof t==='string'?t:JSON.stringify(t);
+}
+const scrubHead=(t,al)=>t.replace(/^[^\n]*\.(mp4|m4a|mp3|wav|mov|webm|mkv)\s*\n/i,'Интервью: '+al+'\n');
+function tableRows(t){
+ // ищем в тексте таблицу с колонками «Этап» и «Тема»/«Текст»; Sheets и XLSX приходят как CSV или Markdown, иногда по листам
+ const parts=t.split(/^#{1,3} .*$/m).map(s=>s.trim()).filter(Boolean);
+ for(const s of parts.length?parts:[t]){
+  const ls=s.split('\n').filter(l=>l.trim());
+  let rows=ls.filter(l=>l.trim().startsWith('|')).length>1?ls.filter(l=>l.trim().startsWith('|')&&!/^\|?[\s:|-]+\|?$/.test(l.trim())).map(l=>l.trim().replace(/^\||\|$/g,'').split('|').map(c=>c.trim())):csv(s);
+  if(rows.length<2)continue;
+  const H=rows[0].map(x=>String(x).toLowerCase());
+  const has=ks=>H.some(x=>ks.some(k=>x.includes(k)));
+  if(has(['этап','stage','шаг','step','фаза','phase'])&&has(['тема','theme','инсайт','insight','кластер','текст','text','описание','наблюдение','заметк']))return rows;
+ }
+ return null;
+}
+async function driveCheck(){
+ if(!driveOn()||ui.busy)return;
+ try{ui.dplan=drivePlan(await driveList());ui.derr='';}
+ catch(e){ui.dplan=null;ui.derr=mcpErr(e,GD)}
+ render();
+}
+async function driveSync(){
+ if(ui.busy)return;
+ if(!(window.claude&&claude.use))return toast('Синхронизация с Google Drive работает, когда SaloWay открыт в Claude');
+ if(!S.drive||!S.drive.id){location.hash='setup';return toast('Укажите папку Google Drive в «Этапах и таксономии»')}
+ ui.busy=true;ui.qmsg='Проверяю папку Google Drive…';render();
+ const res={add:0,chg:0,gone:0,back:0,err:[]};
+ try{
+  const P=drivePlan(await driveList());
+  for(const f of P.back){for(const v of IV.values())if(v.driveId===f.id&&v.removed&&!v.manualHide){v.removed=false;saveIV(v)}res.back++}
+  for(const g of P.gone){g.vs.forEach(v=>{if(!v.keep){v.removed=true;saveIV(v)}});res.gone++}
+  const todo=[...P.add.map(f=>[f,'add']),...P.chg.map(f=>[f,'chg'])];
+  let k=0;
+  for(const [f,mode] of todo){
+   ui.qmsg=`Загружаю файлы из Google Drive: ${++k} из ${todo.length}…`;render();
+   try{
+    let t=driveText(await mcpCall(GD,'read_file_content',{fileId:f.id}));
+    if(!t||!t.trim())throw new Error(kindOf(f)==='media'?'у записи нет расшифровки':'пустой файл');
+    const extra={source:'drive',ref:f.viewUrl||'',driveId:f.id,driveMod:f.modifiedTime||''};
+    const old=[...IV.values()].filter(v=>v.driveId===f.id);
+    const rows=kindOf(f)==='table'?tableRows(t):null;
+    if(rows){
+     for(const v of old){IV.delete(v.id);TX.delete(v.id);S.personas.forEach(p=>p.iids=p.iids.filter(x=>x!==v.id));del(st.base+'/lists/interviews/'+v.id)}
+     leaveDemo();table(rows,'Google Drive',extra);
+    }else if(old.length){
+     const v=old[0];t=scrubHead(t,v.alias);if(t.length>400000)t=t.slice(0,400000);
+     TX.set(v.id,t);saveTX(v.id,t);Object.assign(v,extra,{status:'new',err:'',removed:false});saveIV(v);
+    }else{
+     const v=addIV('','drive',t,extra.ref),t2=scrubHead(TX.get(v.id),v.alias);
+     if(t2!==TX.get(v.id)){TX.set(v.id,t2);saveTX(v.id,t2)}
+     Object.assign(v,extra);saveIV(v);
+    }
+    mode==='chg'?res.chg++:res.add++;
+   }catch(e){res.err.push(e.message||mcpErr(e,GD))}
+  }
+  S.drive.last=Date.now();saveS();ui.dplan=drivePlan(await driveList().catch(()=>[]));
+ }catch(e){ui.busy=false;ui.qmsg='';render();return toast(mcpErr(e,GD),null,null,9000)}
+ ui.busy=false;ui.qmsg='';render();
+ const parts=[res.add&&plural(res.add,'новый файл','новых файла','новых файлов'),res.chg&&plural(res.chg,'изменённый','изменённых','изменённых'),res.gone&&plural(res.gone,'удалён из папки','удалены из папки','удалены из папки'),res.back&&plural(res.back,'вернулся','вернулись','вернулись')].filter(Boolean);
+ toast(parts.length?'Google Drive: '+parts.join(', ')+(res.err.length?'. Не удалось прочитать: '+res.err.length:''):(res.err.length?'Не удалось прочитать файлы: '+res.err.join('; '):'Google Drive: новых изменений нет'),null,null,9000);
+ runQ();
+}
+function driveBlock(){
+ if(!(window.claude&&claude.use))return'';
+ const n=planN(ui.dplan);
+ return`<button class="dsb" data-act="dsync" ${ui.busy?'disabled':''} title="Забрать новые и изменённые файлы из папки">${ic('sync')}<span><b>Синхронизировать</b><small>${S.drive&&S.drive.id?(S.drive.last?'Google Drive · '+fmtT(S.drive.last):'Google Drive · ещё не синхронизировали'):'Папка не указана'}</small></span>${n?`<em>${n}</em>`:''}</button>`;
+}
+function driveBanner(){
+ if(!driveOn()||ui.busy)return'';
+ if(ui.derr)return`<div class="syn">${ic('folder')}<span class="grow">Не удалось проверить папку Google Drive: ${esc(ui.derr)}</span><button class="btn" data-act="dcheck">Проверить снова</button></div>`;
+ const p=ui.dplan;if(!planN(p))return'';
+ const parts=[p.add.length&&plural(p.add.length,'новый файл','новых файла','новых файлов'),p.chg.length&&plural(p.chg.length,'изменённый','изменённых','изменённых'),p.gone.length&&plural(p.gone.length,'удалён','удалены','удалены'),p.back.length&&plural(p.back.length,'вернулся','вернулись','вернулись')].filter(Boolean);
+ return`<div class="syn">${ic('folder')}<span class="grow">В папке Google Drive: ${esc(parts.join(', '))}. Синхронизация загрузит их и запустит разметку.</span><button class="btn pri" data-act="dsync">${ic('sync')}Синхронизировать сейчас</button></div>`;
+}
+function driveSettings(){
+ const on=window.claude&&claude.use;
+ return`<h2 class="sec" style="margin-top:28px">Источник данных: папка Google Drive</h2>
+ <p class="note" style="margin-top:-6px">Все материалы исследования лежат в одной папке. Кнопка «Синхронизировать» забирает из неё новые и изменённые файлы, включая вложенные папки, и запускает разметку. ${on?'':'<b>Синхронизация работает, только когда SaloWay открыт как артефакт в Claude с коннектором Google Drive.</b>'}</p>
+ <div class="fset"><label>Ссылка на папку<input id="dfold" value="${esc((S.drive&&S.drive.url)||'')}" placeholder="https://drive.google.com/drive/folders/…"></label></div>
+ <div class="txb"><h3>Как обрабатываются файлы</h3><ul class="sm" style="margin:4px 0;padding-inline-start:18px;line-height:1.6">
+  <li><b>Транскрипты и заметки</b> (Google Docs, .md, .txt, .docx, .pdf) — по одному интервью в файле, Claude размечает их сам.</li>
+  <li><b>Таблицы с готовой разметкой</b> (Google Sheets, .xlsx, .csv) в формате SaloWay — сразу попадают на карту. Таблица без колонок «Этап» и «Тема» или «Текст» считается транскриптом.</li>
+  <li><b>Записи встреч</b> (видео и аудио) — если у Google есть их расшифровка.</li>
+  <li><b>Файл изменился</b> — интервью размечается заново, ручные правки его разметки пропадут.</li>
+  <li><b>Файл удалён из папки</b> — интервью скрывается с карты и помечается; его можно вернуть во вкладке «Интервью».</li>
+  <li><b>Синтез</b> (темы, персоны, идеи) после синхронизации не запускается сам — нажмите «Запустить синтез», когда будете готовы.</li>
+  <li><b>Имена</b> из названий файлов и текстов не сохраняются: каждое интервью получает обозначение «Респондент N».</li>
+ </ul><div class="row" style="margin-top:8px">${on?`<button class="btn pri" data-act="dsync" ${ui.busy?'disabled':''}>${ic('sync')}Синхронизировать сейчас</button>`:''}${S.drive&&S.drive.last?`<span class="mut sm">Последняя синхронизация: ${esc(fmtT(S.drive.last))}</span>`:''}${S.drive&&S.drive.url?`<a class="btn" href="${esc(S.drive.url.startsWith('https://')?S.drive.url:'#')}" target="_blank" rel="noopener">${ic('folder')}Открыть папку</a>`:''}</div></div>`;
+}
 
 /* ---------- разметка через Claude ---------- */
 function exPrompt(iv,chunk,k,n){
@@ -1445,6 +1587,9 @@ document.addEventListener('click',e=>{
  if(a==='adds'){S.stages.push({id:'s'+uid().slice(0,6),phase:(S.stages[S.stages.length-1]||{}).phase||'',name:'Новый этап',desc:''});saveS();render();return}
  if(a==='defs'){const old=S.stages;S.stages=structuredClone(DEF_STAGES);saveS();render();toast('Этапы сброшены','Вернуть',()=>{S.stages=old;saveS();render()});return}
  if(a==='pfclr'){ui.pf={};saveUI();render();return}
+ if(a==='dsync'){$('#mdl').classList.remove('on');driveSync();return}
+ if(a==='dcheck'){ui.derr='';driveCheck();return}
+ if(a==='keepiv'){const v=IV.get(id);v.removed=false;v.keep=true;v.manualHide=false;saveIV(v);render();return}
  if(a==='allc'){ui.all=!ui.all;ui.exp.clear();saveUI();render();return}
  if(a==='fo'){ui.fo=!ui.fo;ui.lo=false;render();return}
  if(a==='lo'){ui.lo=!ui.lo;ui.fo=false;render();return}
@@ -1487,6 +1632,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{
  const t=e.target;
  if(t.id==='resp'){ui.sel=t.value?{k:'resp',id:t.value}:{k:'all'};saveUI();render();return}
+ if(t.id==='dfold'){const u=t.value.trim(),fid=folderIdOf(u);if(u&&!fid){toast('Не похоже на ссылку на папку Google Drive');return}S.drive=Object.assign(S.drive||{},{url:u,id:fid});saveS();ui.dplan=null;render();if(fid)driveCheck();return}
  if(t.id==='ov'){ui.ov=t.value;saveUI();render();return}
  if(t.id==='ivsp'){ui.ivsp=t.value;render();return}
  if(t.dataset.pfd){const k=t.dataset.pfd;if(t.value)ui.pf[k]=t.value;else delete ui.pf[k];if(k==='species')for(const d of S.tax.dims)if(ui.pf[d.id]&&(!appl(d,ui.pf.species)||!optsFor(d,ui.pf.species).some(o=>o.id===ui.pf[d.id])))delete ui.pf[d.id];ui.exp.clear();saveUI();render();return}
@@ -1532,6 +1678,7 @@ window.addEventListener('hashchange',render);
  if(!IV.size&&!S.seeded)importSeed();
  migrate();
  render();
+ setTimeout(driveCheck,1500);
  if(!demo&&[...IV.values()].some(v=>v.status==='running'||v.status==='queued')){IV.forEach(v=>{if(v.status==='running'||v.status==='queued')v.status='new'});render()}
 })();
 }

@@ -1,13 +1,14 @@
 # SaloWay внутри Claude
 
-Внутри Claude SaloWay работает как опубликованный артефакт и получает доступ к Claude и вашим коннекторам. Это включает автоматическую разметку транскриптов, синтез и импорт из Fireflies, Zoom, Notion и Confluence.
+Внутри Claude SaloWay работает как опубликованный артефакт и получает доступ к Claude и вашим коннекторам. Это включает автоматическую разметку транскриптов, синтез, синхронизацию с папкой Google Drive и импорт из Fireflies, Zoom, Notion и Confluence.
 
 ## Как опубликовать свою копию
 
 1. Скачайте `index.html` из этого репозитория.
 2. В новом чате на claude.ai приложите файл и напишите, например:
-   > Опубликуй этот index.html как артефакт и объяви возможности: db (правила: чтение и запись только для владельца), user, sample, ui с claims "all" и mcp с коннекторами Fireflies (fireflies_search, fireflies_get_transcript), Notion (notion-search, notion-fetch), Atlassian MCP (getConfluenceContent), Zoom for Claude (get_meeting_assets).
+   > Опубликуй этот index.html как артефакт и объяви возможности: db (правила: чтение и запись только для владельца), user, sample, ui с claims "all" и mcp с коннекторами Google Drive (search_files, read_file_content), Fireflies (fireflies_search, fireflies_get_transcript), Notion (notion-search, notion-fetch), Atlassian MCP (getConfluenceContent), Zoom for Claude (get_meeting_assets).
 3. Откройте артефакт. При первом действии страница попросит разрешение обращаться к Claude и к каждому коннектору.
+4. В **Этапы и таксономия → Источник данных** укажите папку Google Drive с материалами и нажмите **Синхронизировать сейчас** — см. [drive-sync.md](drive-sync.md).
 
 Коннекторы нужны только для импорта из соответствующих сервисов. Если какого-то нет — уберите его из списка или просто не пользуйтесь этой вкладкой.
 
@@ -17,7 +18,7 @@
 |---|---|
 | `db` + `user` | Хранить проект в личном хранилище артефакта (видно только владельцу) |
 | `sample` | Разметка транскриптов, синтез тем, персоны, идеи, разметка питомцев |
-| `mcp` | Импорт из Fireflies, Zoom, Notion, Confluence |
+| `mcp` | Синхронизация с папкой Google Drive; импорт из Fireflies, Zoom, Notion, Confluence |
 | `ui` | Убрать стандартную панель артефакта, чтобы инструмент занимал весь экран |
 
 Если хранилище недоступно, SaloWay переходит на localStorage браузера и пишет об этом в боковой панели.
