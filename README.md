@@ -6,7 +6,7 @@
 
 ![Обзор](docs/screenshots/overview.png)
 
-**Открыть:** https://vict26-ticket.github.io/saloway/ (после публикации через GitHub Pages)
+**Открыть:** https://vict26-ticket.github.io/saloway/
 
 ---
 
